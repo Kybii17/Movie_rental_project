@@ -6,14 +6,14 @@ import java.util.List;
 
 public class MovieInfoDto {
     private String title;
-    private List<String> genre;
+    private List<String> genres;
     private String posterPath;
     private short year;
     private List<CharacterDto> characters;
 
-    public MovieInfoDto(String title, List<String> genre, String posterPath, short year, List<CharacterDto> characters) {
+    public MovieInfoDto(String title, List<String> genres, String posterPath, short year, List<CharacterDto> characters) {
         this.title = title;
-        this.genre = genre;
+        this.genres = genres;
         this.posterPath = posterPath;
         this.year = year;
         this.characters = characters;
@@ -28,11 +28,11 @@ public class MovieInfoDto {
     }
 
     public List<String> getGenre() {
-        return genre;
+        return genres;
     }
 
-    public void setGenre(List<String> genre) {
-        this.genre = genre;
+    public void setGenres(List<String> genres) {
+        this.genres = genres;
     }
 
     public String getPosterPath() {
@@ -63,7 +63,7 @@ public class MovieInfoDto {
     public String toString() {
         return "MovieInfoDto [\n" +
                 "title=" + title + ",\n" +
-                "genre=" + genre + ",\n" +
+                "genres=" + genres + ",\n" +
                 "posterPath=" + posterPath + ",\n" +
                 "year=" + year + ",\n" +
                 "characters=" + characters +
