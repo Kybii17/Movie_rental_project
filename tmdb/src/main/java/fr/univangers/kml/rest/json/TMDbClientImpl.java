@@ -39,6 +39,8 @@ public class TMDbClientImpl implements MovieInformationClient {
 
     @Override
     public MovieInfoDto findMovieInformation(String title) throws MovieInfoNotFoundException {
+        if(title == null) throw new MovieInfoNotFoundException();
+
         String correctTitle = title.replaceAll("\\s", "%20");
         if(correctTitle.isEmpty()) throw new MovieInfoNotFoundException();
 

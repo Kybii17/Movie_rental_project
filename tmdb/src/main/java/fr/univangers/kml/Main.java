@@ -7,9 +7,15 @@ public class Main {
     public static void main(String[] args) {
         try {
             MovieInformationClient mic = MovieInformationClientFactory.getClient();
-            MovieInfoDto movieInfoDto = mic.findMovieInformation("the matrix");
 
-            System.out.println(movieInfoDto.toString());
+            MovieInfoDto movieExist = mic.findMovieInformation("the matrix");
+            System.out.println(movieExist.toString());
+
+            MovieInfoDto movieNotExist = mic.findMovieInformation("un film qui n existe pas");
+            System.out.println(movieNotExist.toString());
+
+            MovieInfoDto movieNull = mic.findMovieInformation(null);
+            System.out.println(movieNull.toString());
         } catch (MovieInfoNotFoundException e) {
             throw new RuntimeException(e);
         }
