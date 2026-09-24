@@ -5,7 +5,7 @@ import fr.univangers.kml.rest.json.TMDbClientImpl;
 public class MovieInformationClientFactory {
     private static MovieInformationClient client;
 
-    public MovieInformationClient getClient() {
+    public static MovieInformationClient getClient() {
         if(client == null) {
             client = new TMDbClientImpl();
         }

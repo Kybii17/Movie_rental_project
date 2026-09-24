@@ -3,7 +3,7 @@ package fr.univangers.kml.utils.exceptions;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ObjectMapperFactory {
-    private static ObjectMapper mapper = new ObjectMapper();
+    private static final ObjectMapper mapper = new ObjectMapper();
 
     private ObjectMapperFactory() {}
 

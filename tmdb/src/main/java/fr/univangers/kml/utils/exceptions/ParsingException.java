@@ -1,6 +1,5 @@
 package fr.univangers.kml.utils.exceptions;
 
-@SuppressWarnings("serial")
 public class ParsingException extends RuntimeException {
     public ParsingException(String message, Throwable cause) {
         super(message, cause);
