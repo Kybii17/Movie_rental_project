@@ -14,7 +14,7 @@ public class MovieModelImpl implements MovieModel {
     private List<Movie> movies;
 
     @Override
-    public void addMovie(String title, int year, Date visualisationDate, int punctuation) {
+    public void addMovie(String title, short year, Date visualisationDate, short punctuation) {
 
         for (Movie movie: movies) {
             if (title.equals(movie.getTitle())) {
@@ -41,7 +41,7 @@ public class MovieModelImpl implements MovieModel {
     }
 
     @Override
-    public List<Movie> findMovieByYear(int year) {
+    public List<Movie> findMovieByYear(short year) {
         List<Movie> allMovies = new ArrayList<>();
 
         for (Movie movie: movies) {
