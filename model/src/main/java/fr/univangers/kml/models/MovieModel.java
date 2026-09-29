@@ -6,9 +6,9 @@ import java.util.Date;
 import java.util.List;
 
 public interface MovieModel {
-    void addMovie(String title, int year, Date visualisationDate, int punctuation);
+    void addMovie(String title, short year, Date visualisationDate, short punctuation);
 
     Movie findMovieByTitle(String title) throws MovieNotFoundException;
 
-    List<Movie> findMovieByYear(int year);
+    List<Movie> findMovieByYear(short year);
 }

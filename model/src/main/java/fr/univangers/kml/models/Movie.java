@@ -5,10 +5,10 @@ import java.util.List;
 
 public class Movie {
     private String title;
-    private int year;
+    private short year;
     private List<VisualisationInfo> visuList;
 
-    public Movie(String title, int year){
+    public Movie(String title, short year){
         this.title = title;
         this.year = year;
         this.visuList = new ArrayList<>();
@@ -23,11 +23,11 @@ public class Movie {
         this.title = title;
     }
 
-    public int getYear() {
+    public short getYear() {
         return year;
     }
 
-    public void setYear(int year) {
+    public void setYear(short year) {
         this.year = year;
     }
 

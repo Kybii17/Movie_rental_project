@@ -5,9 +5,9 @@ import java.util.Date;
 public class VisualisationInfo {
 
     private Date visualisationDate;
-    private int punctuation;
+    private short punctuation;
 
-    public VisualisationInfo(Date visualisationDate, int punctuation){
+    public VisualisationInfo(Date visualisationDate, short punctuation){
         this.visualisationDate = visualisationDate;
         this.punctuation = punctuation;
     }
@@ -20,11 +20,11 @@ public class VisualisationInfo {
         this.visualisationDate = visualisationDate;
     }
 
-    public int getPunctuation() {
+    public short getPunctuation() {
         return punctuation;
     }
 
-    public void setPunctuation(int punctuation) {
+    public void setPunctuation(short punctuation) {
         this.punctuation = punctuation;
     }
 }
