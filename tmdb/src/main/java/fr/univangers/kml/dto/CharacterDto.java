@@ -1,15 +1,17 @@
 package fr.univangers.kml.dto;
 
+import java.net.URL;
+
 public class CharacterDto {
     private String characterName;
-    private String imgurl;
+    private URL imgurl;
     private String actorName;
     private String birthday;
     private String deathday;
     private String placeOfBirth;
 
 
-    public CharacterDto(String characterName, String imgurl, String actorName, String birthday, String deathday, String placeOfBirth) {
+    public CharacterDto(String characterName, URL imgurl, String actorName, String birthday, String deathday, String placeOfBirth) {
         this.characterName = characterName;
         this.imgurl = imgurl;
         this.actorName = actorName;
@@ -26,11 +28,11 @@ public class CharacterDto {
         this.characterName = characterName;
     }
 
-    public String getImgurl() {
+    public URL getImgurl() {
         return imgurl;
     }
 
-    public void setImgurl(String imgurl) {
+    public void setImgurl(URL imgurl) {
         this.imgurl = imgurl;
     }
 
