@@ -7,11 +7,11 @@ import java.util.List;
 public class MovieInfoDto {
     private String title;
     private List<String> genres;
-    private String posterPath;
+    private URL posterPath;
     private short year;
     private List<CharacterDto> characters;
 
-    public MovieInfoDto(String title, List<String> genres, String posterPath, short year, List<CharacterDto> characters) {
+    public MovieInfoDto(String title, List<String> genres, URL posterPath, short year, List<CharacterDto> characters) {
         this.title = title;
         this.genres = genres;
         this.posterPath = posterPath;
@@ -35,11 +35,11 @@ public class MovieInfoDto {
         this.genres = genres;
     }
 
-    public String getPosterPath() {
+    public URL getPosterPath() {
         return posterPath;
     }
 
-    public void setPosterPath(String posterPath) {
+    public void setPosterPath(URL posterPath) {
         this.posterPath = posterPath;
     }
 

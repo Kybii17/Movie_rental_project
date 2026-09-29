@@ -11,6 +11,7 @@ import io.github.cdimascio.dotenv.Dotenv;
 
 import java.io.IOException;
 import java.net.URI;
+import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -64,7 +65,15 @@ public class TMDbClientImpl implements MovieInformationClient {
                 movieYear = (short) LocalDate.parse(releaseDate).getYear();
             }
 
-            movieInfoDto = new MovieInfoDto(movieTitle, null, moviePosterPath, movieYear, null);
+            try {
+                URL posterUrl = null;
+                if (moviePosterPath != null && !moviePosterPath.equals("null") && !moviePosterPath.isEmpty()) {
+                    posterUrl = new URL("https://image.tmdb.org/t/p/w500" + moviePosterPath);
+                }
+                movieInfoDto = new MovieInfoDto(movieTitle, null, posterUrl, movieYear, null);
+            } catch (Exception e) {
+                throw new MovieInfoNotFoundException(title);
+            }
 
             // RETRIEVE GENRES
             JsonNode genresNode = get("https://api.themoviedb.org/3/genre/movie/list?language=en", false);
@@ -111,7 +120,15 @@ public class TMDbClientImpl implements MovieInformationClient {
                 String deathday = personDetailsNode.path("deathday").asText();
                 String placeOfBirth = personDetailsNode.path("place_of_birth").asText();
 
-                characters.add(new CharacterDto(characterName, imgurl, actorName, birthday, deathday, placeOfBirth));
+                try {
+                    URL profileUrl = null;
+                    if (!imgurl.equals("null") && !imgurl.isEmpty()) {
+                        profileUrl = new URL("https://image.tmdb.org/t/p/w500" + imgurl);
+                    }
+                    characters.add(new CharacterDto(characterName, profileUrl, actorName, birthday, deathday, placeOfBirth));
+                } catch (Exception e) {
+                    throw new MovieInfoNotFoundException(title);
+                }
             }
 
             movieInfoDto.setCharacters(characters);
