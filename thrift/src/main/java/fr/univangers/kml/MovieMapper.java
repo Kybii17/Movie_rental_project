@@ -23,9 +23,9 @@ public class MovieMapper {
         dto.setTitle(movie.getTitle());
         dto.setYear(movie.getYear());
 
-        if (movie.getVisuList() != null && !movie.getVisuList().isEmpty()) {
+        if (movie.getVisuInfo() != null) {
             // Keeping the most recent visualization
-            VisualisationInfo latestVisualisation = movie.getVisuList().getFirst(); // or getLast() depending on where we'll add the new information
+            VisualisationInfo latestVisualisation = movie.getVisuInfo(); // or getLast() depending on where we'll add the new information
 
             SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
             dto.setVisualisationDate(formatter.format(latestVisualisation.getVisualisationDate()));
@@ -51,7 +51,7 @@ public class MovieMapper {
                 Date date = parseDate(dto.getVisualisationDate());
                 VisualisationInfo info = new VisualisationInfo(date, dto.getPoints());
 
-                movie.getVisuList().add(info);
+                movie.setVisuInfo(info);
             } catch (ParseException e) {
                 System.err.println("Invalid date format: " + dto.getVisualisationDate());
             }

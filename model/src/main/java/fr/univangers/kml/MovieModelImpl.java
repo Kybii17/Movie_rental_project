@@ -1,5 +1,6 @@
 package fr.univangers.kml;
 
+import fr.univangers.kml.exceptions.MovieAlreadyExists;
 import fr.univangers.kml.exceptions.MovieNotFoundException;
 import fr.univangers.kml.models.Movie;
 import fr.univangers.kml.models.MovieModel;
@@ -11,26 +12,32 @@ import java.util.List;
 
 public class MovieModelImpl implements MovieModel {
 
-    private List<Movie> movies;
+    private List<Movie> movies = new ArrayList<>();
 
     @Override
-    public void addMovie(String title, short year, Date visualisationDate, short punctuation) {
+    public void addMovie(String title, short year, Date visualisationDate, short punctuation) throws MovieAlreadyExists {
 
         for (Movie movie: movies) {
             if (title.equals(movie.getTitle())) {
-                movie.getVisuList().add(new VisualisationInfo(visualisationDate, punctuation));
+                if (visualisationDate != null) {
+                    movie.setVisuInfo(new VisualisationInfo(visualisationDate, punctuation));
+                } else {
+                    throw new MovieAlreadyExists(title);
+                }
                 return;
             }
         }
 
         Movie movie = new Movie(title, year);
-        movie.getVisuList().add(new VisualisationInfo(visualisationDate, punctuation));
+
+        if (visualisationDate != null) {
+            movie.setVisuInfo(new VisualisationInfo(visualisationDate, punctuation));
+        }
         movies.add(movie);
     }
 
     @Override
     public Movie findMovieByTitle(String title) throws MovieNotFoundException {
-
         for (Movie movie: movies) {
             if (title.equals(movie.getTitle())) {
                 return movie;

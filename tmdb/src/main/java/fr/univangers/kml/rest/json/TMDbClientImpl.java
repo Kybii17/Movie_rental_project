@@ -30,7 +30,7 @@ public class TMDbClientImpl implements MovieInformationClient {
         httpClient = HttpClient.newHttpClient();
         mapper = ObjectMapperFactory.instance();
 
-        Dotenv dotenv = Dotenv.load();
+        Dotenv dotenv = Dotenv.configure().directory("../").load();
         apiKey = dotenv.get("TMDB_API_KEY");
 
         if (apiKey == null || apiKey.isEmpty()) {
