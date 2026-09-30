@@ -10,7 +10,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MovieDtoMovieInfoDtoToVirtualServiceMovieDTO {
+public class ServicesDtoToVirtualServiceMovieDTO {
 
 	//  MovieDto, MovieInfoDto -> VirtualServiceMovieDto
 	public static VirtualServiceMovieDto ToVirtualServiceMovieDto(MovieDto movie, MovieInfoDto movieInfo) {
