@@ -1,5 +1,8 @@
 package fr.univangers.kml.commands;
 
+import fr.univangers.kml.ClientVirtualMovieServiceFactory;
+import fr.univangers.kml.dto.ClientMovieDto;
+
 import java.util.List;
 
 public class AddMovieCommand implements ICommand {
@@ -19,12 +22,19 @@ public class AddMovieCommand implements ICommand {
             throw new IllegalArgumentException("<year> must be a number");
         }
 
-        short points;
+        double points;
         try {
-            points = (short) Integer.parseInt(args.get(3));
+            points = Double.parseDouble(args.get(3));
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("<points> must be a number");
         }
-        System.out.println("AddMovieCommand: " + title + ", " + year + ", " + visualisationDate + ", " + points);
+
+        try {
+            ClientMovieDto movie = new ClientMovieDto(title, year, visualisationDate, points);
+            ClientVirtualMovieServiceFactory.getService().addMovie(movie);
+            System.out.println("Le film '" + title + "' a été ajouté avec succès !");
+        } catch (Exception e) {
+            System.err.println("Échec de l'ajout : " + e.getMessage());
+        }
     }
 }

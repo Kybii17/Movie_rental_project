@@ -10,7 +10,7 @@ public class VirtualServiceMovieDto {
     private String title;
     private short year;
     private String visualisationDate;
-    private Short points;
+    private Double points;
 
     // MovieInfoDto informations
     // TODO Intégrer year pour affiner recherche film
@@ -21,7 +21,7 @@ public class VirtualServiceMovieDto {
     // TODO est-ce qu'il faut garder le CharacterDto ?
 
 
-    public VirtualServiceMovieDto(String title, short year, String visualisationDate, Short points, List<String> genres, URL posterPath, List<CharacterDto> characters){
+    public VirtualServiceMovieDto(String title, short year, String visualisationDate, Double points, List<String> genres, URL posterPath, List<CharacterDto> characters){
         this.title = title;
         this.year = year;
         this.visualisationDate = visualisationDate;
@@ -57,11 +57,11 @@ public class VirtualServiceMovieDto {
         this.visualisationDate = visualisationDate;
     }
 
-    public Short getPoints() {
+    public Double getPoints() {
         return points;
     }
 
-    public void setPoints(Short points) {
+    public void setPoints(Double points) {
         this.points = points;
     }
 
