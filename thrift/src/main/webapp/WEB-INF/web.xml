@@ -12,7 +12,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>MovieThrift</servlet-name>
-        <url-pattern>/thrift/movies</url-pattern>
+        <url-pattern>/movies</url-pattern>
     </servlet-mapping>
 
     <!-- General configuration -->

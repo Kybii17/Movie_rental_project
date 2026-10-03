@@ -46,3 +46,4 @@ bin/
 
 ### Thrift generated code ###
 thrift/generated
+virtual/generated

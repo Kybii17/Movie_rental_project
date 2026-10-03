@@ -5,6 +5,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import fr.univangers.kml.exceptions.MovieAlreadyExists;
 import org.apache.thrift.TException;
 
 import fr.univangers.kml.exceptions.MovieNotFoundException;
@@ -30,6 +31,8 @@ public class MovieServiceThriftImpl implements MovieService.Iface {
             movieModel.addMovie(movieDto.getTitle(), movieDto.getYear(), visuDate, movieDto.getPoints());
         } catch (ParseException e) {
             throw new TException("Invalid date format: " + movieDto.getVisualisationDate(), e);
+        } catch (MovieAlreadyExists e) {
+            throw new TException(e.getMessage());
         }
     }
 

@@ -6,12 +6,17 @@ import java.util.List;
 public class Movie {
     private String title;
     private short year;
-    private List<VisualisationInfo> visuList;
+    private VisualisationInfo visuInfo;
 
     public Movie(String title, short year){
         this.title = title;
         this.year = year;
-        this.visuList = new ArrayList<>();
+    }
+
+    public Movie(String title, short year, VisualisationInfo visualisationInfo){
+        this.title = title;
+        this.year = year;
+        this.visuInfo = visualisationInfo;
     }
 
 
@@ -31,11 +36,11 @@ public class Movie {
         this.year = year;
     }
 
-    public List<VisualisationInfo> getVisuList() {
-        return visuList;
+    public VisualisationInfo getVisuInfo() {
+        return visuInfo;
     }
 
-    public void setVisuList(List<VisualisationInfo> visuList) {
-        this.visuList = visuList;
+    public void setVisuInfo(VisualisationInfo visuInfo) {
+        this.visuInfo = visuInfo;
     }
 }
