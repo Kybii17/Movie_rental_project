@@ -18,7 +18,7 @@ public class MovieModelImpl implements MovieModel {
     public void addMovie(String title, short year, Date visualisationDate, short punctuation) throws MovieAlreadyExists {
 
         for (Movie movie: movies) {
-            if (title.equals(movie.getTitle())) {
+            if (title.equalsIgnoreCase(movie.getTitle())) {
                 if (visualisationDate != null) {
                     movie.setVisuInfo(new VisualisationInfo(visualisationDate, punctuation));
                 } else {
@@ -39,7 +39,7 @@ public class MovieModelImpl implements MovieModel {
     @Override
     public Movie findMovieByTitle(String title) throws MovieNotFoundException {
         for (Movie movie: movies) {
-            if (title.equals(movie.getTitle())) {
+            if (title.equalsIgnoreCase(movie.getTitle())) {
                 return movie;
             }
         }

@@ -19,7 +19,7 @@ public class ServicesDtoToVirtualServiceMovieDTO {
 		URL posterPath = (movieInfo != null) ? movieInfo.getPosterPath() : null;
 		List<CharacterDto> characters = (movieInfo != null) ? movieInfo.getCharacters() : new ArrayList<>();
 
-		Short finalPoints = (movie.getVisualisationDate() == null) ? null : movie.getPoints();
+		Double finalPoints = (movie.getVisualisationDate() == null) ? null : movie.getPoints() / 10.0;
 
 		return new VirtualServiceMovieDto(movie.getTitle(), movie.getYear(), movie.getVisualisationDate(), finalPoints,
 				genres, posterPath, characters);

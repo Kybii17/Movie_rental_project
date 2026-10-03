@@ -56,7 +56,7 @@ public class VirtualMovieInformationServiceImpl implements VirtualMovieInformati
             throw new InputValidationException("Les points doivent être compris entre 0 et 10");
         }
         if (hasDate && !checkDateValid(input.getVisualisationDate())) {
-            throw new InputValidationException("Le format de la date est invalide (doit être au format jj-mm-aaaa)");
+            throw new InputValidationException("Le format de la date est invalide (doit être au format aaaa-mm-jj)");
         }
     }
 
@@ -67,7 +67,7 @@ public class VirtualMovieInformationServiceImpl implements VirtualMovieInformati
 
         checkInputValid(input);
 
-        MovieDto movie = MovieDtoMovieInfoDtoToVirtualServiceMovieDTO.toMovieDto(input);
+        MovieDto movie = ServicesDtoToVirtualServiceMovieDTO.toMovieDto(input);
 
         try {
             MovieService.Client client = getThriftClient();
@@ -102,7 +102,7 @@ public class VirtualMovieInformationServiceImpl implements VirtualMovieInformati
             System.out.println("Info : Aucune donnée TMDB trouvée pour " + title);
         }
 
-        return MovieDtoMovieInfoDtoToVirtualServiceMovieDTO.ToVirtualServiceMovieDto(thriftData, tmdbData);
+        return ServicesDtoToVirtualServiceMovieDTO.ToVirtualServiceMovieDto(thriftData, tmdbData);
     }
 
     private boolean checkDateValid(String date) {
