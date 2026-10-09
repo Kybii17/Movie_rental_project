@@ -18,8 +18,6 @@ public class FindMovieInformationCommand implements ICommand {
 
         try {
             String jsonResult = ClientVirtualMovieServiceFactory.getService().findMovieByTitle(title);
-            System.out.println("Résultat trouvé : ");
-            System.out.println(jsonResult);
             System.out.println(mapStringOutput(jsonResult));
         } catch (Exception e) {
             System.err.println("Échec de la recherche : " + e.getMessage());

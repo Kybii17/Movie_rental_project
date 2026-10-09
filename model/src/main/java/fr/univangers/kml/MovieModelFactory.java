@@ -55,7 +55,6 @@ public class MovieModelFactory {
                     short rating = (short) (ratingDouble*10);
 
                     movieModel.addMovie(title, year, visualisationDate, rating);
-                    System.out.println("AJout de " + title);
                 }
             }
         } catch (IOException e) {
@@ -63,7 +62,5 @@ public class MovieModelFactory {
         } catch (ParseException e) {
             throw new RuntimeException(e);
         }
-
-        System.out.println("Fin de l'ajout");
     }
 }
