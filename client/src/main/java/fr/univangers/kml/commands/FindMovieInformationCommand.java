@@ -72,8 +72,16 @@ public class FindMovieInformationCommand implements ICommand {
                 int maxActors = Math.min(5, charactersNode.size());
                 for (int i = 0; i < maxActors; i++) {
                     JsonNode charNode = charactersNode.get(i);
-                    String actorName = charNode.path("actorName").asText("Inconnu");
-                    String characterName = charNode.path("characterName").asText("Inconnu");
+                    String actorName = charNode.path("actorName").asText("");
+                    String characterName = charNode.path("characterName").asText("");
+
+                    if (actorName.isBlank()) {
+                        actorName = "Inconnu";
+                    }
+                    if (characterName.isBlank()) {
+                        characterName = "Inconnu";
+                    }
+
                     sb.append("   - ").append(actorName).append(" (rôle : ").append(characterName).append(")\n");
                 }
 
