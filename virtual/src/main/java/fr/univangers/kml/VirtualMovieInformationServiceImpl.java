@@ -1,4 +1,5 @@
 package fr.univangers.kml;
+
 import fr.univangers.kml.dto.AddMovieInputDto;
 import fr.univangers.kml.dto.MovieInfoDto;
 import fr.univangers.kml.dto.VirtualServiceMovieDto;
@@ -14,6 +15,7 @@ import org.apache.thrift.transport.THttpClient;
 import org.apache.thrift.transport.TTransport;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,14 +24,12 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.DateTimeException;
 
-
 @SpringBootApplication
 @RestController
-public class VirtualMovieInformationServiceImpl implements VirtualMovieInformationService {
+public class VirtualMovieInformationServiceImpl extends SpringBootServletInitializer implements VirtualMovieInformationService {
     public static void main(String[] args) {
         SpringApplication.run(VirtualMovieInformationServiceImpl.class, args);
     }
-
 
     private MovieService.Client getThriftClient() throws TException {
         String url = "http://localhost:8080/thrift/movies";
