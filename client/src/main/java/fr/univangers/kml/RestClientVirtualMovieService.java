@@ -13,11 +13,8 @@ import fr.univangers.kml.json.JsonToClientVirtualMovieDtoConversor;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-
-
 public class RestClientVirtualMovieService implements ClientVirtualMovieService {
-
-    private final static String ENDPOINT_ADDRESS_PARAMETER = "http://localhost:8081/";
+    private final static String ENDPOINT_ADDRESS_PARAMETER = "http://localhost:8080/virtual/";
     private String endpointAddress;
 
     private final HttpClient httpClient = HttpClient.newHttpClient();
