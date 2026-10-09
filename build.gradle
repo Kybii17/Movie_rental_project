@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id "org.gretty" version "5.0.2"
 }
 
 group = 'fr.univangers.kml'
@@ -19,4 +20,11 @@ test {
     useJUnitPlatform()
 }
 
-
+farm {
+    webapp ':thrift'
+    webapp ':virtual'
+    gretty {
+        httpPort = project.hasProperty("httpPort") ? project.httpPort as int : 8080
+        contextPath = '/'
+    }
+}
