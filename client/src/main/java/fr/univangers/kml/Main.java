@@ -14,7 +14,7 @@ public class Main {
         while (true) {
             System.out.print(">> ");
             if (!scanner.hasNextLine()) break;
-            
+
             String command = scanner.nextLine();
             
             try {
@@ -22,7 +22,7 @@ public class Main {
             } catch (InvalidCommandException e) {
                 System.out.println(e.getMessage());
             }
-            System.out.println();
+            if(!command.isEmpty()) System.out.println();
         }
         scanner.close();
     }

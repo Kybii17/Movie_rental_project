@@ -58,7 +58,7 @@ public class CommandManager {
             try {
                 command.execute(prefix, args);
             } catch (IllegalArgumentException e) {
-                System.out.println("Arguments error : " + e.getMessage());
+                System.out.println(e.getMessage());
             }
         } else {
             throw new InvalidCommandException(prefix);

@@ -9,7 +9,7 @@ public class AddMovieCommand implements ICommand {
     @Override
     public void execute(String prefix, List<String> args) throws IllegalArgumentException {
         if(args.size() != 4) {
-            throw new IllegalArgumentException("Correct use is \"" + prefix + " <title> <year> <visualisation_date> <points>\"");
+            throw new IllegalArgumentException("Arguments error : Correct use is '" + prefix + " <title> <year> <visualisation_date> <points>'");
         }
 
         String title = args.get(0);
@@ -19,22 +19,23 @@ public class AddMovieCommand implements ICommand {
         try {
             year = (short) Integer.parseInt(args.get(1));
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("<year> must be a number");
+            throw new IllegalArgumentException("Arguments error : <year> must be a number");
         }
 
         double points;
         try {
             points = Double.parseDouble(args.get(3));
+            if(points < 0 || points > 10) throw new IllegalArgumentException("Arguments error : <points> must be between 0 and 10");
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("<points> must be a number");
+            throw new IllegalArgumentException("Arguments error : <points> must be a number");
         }
 
         try {
             ClientMovieDto movie = new ClientMovieDto(title, year, visualisationDate, points);
             ClientVirtualMovieServiceFactory.getService().addMovie(movie);
-            System.out.println("Le film '" + title + "' a été ajouté avec succès !");
+            System.out.println("The movie '" + title + "' has been added");
         } catch (Exception e) {
-            System.err.println("Échec de l'ajout : " + e.getMessage());
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 }
