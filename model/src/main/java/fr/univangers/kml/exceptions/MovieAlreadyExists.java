@@ -1,12 +1,14 @@
 package fr.univangers.kml.exceptions;
 
+/**
+ * Exception thrown when attempting to add a movie that already exists in the "database"
+ */
 public class MovieAlreadyExists extends RuntimeException {
-
     public MovieAlreadyExists() {
-        super("Le film existe déjà dans la base de donnée");
+        super("This movie already exists in the database");
     }
 
     public MovieAlreadyExists(String title){
-        super("Le film " + title + " existe déjà dans la base de données");
+        super("The movie '" + title + "' already exists in the database");
     }
 }

@@ -1,8 +1,8 @@
 package fr.univangers.kml.models;
 
-import java.util.ArrayList;
-import java.util.List;
-
+/**
+ * Represents a movie entity containing its core details and visualization information
+ */
 public class Movie {
     private String title;
     private short year;
@@ -19,11 +19,9 @@ public class Movie {
         this.visuInfo = visualisationInfo;
     }
 
-
     public String getTitle() {
         return title;
     }
-
     public void setTitle(String title) {
         this.title = title;
     }
@@ -31,7 +29,6 @@ public class Movie {
     public short getYear() {
         return year;
     }
-
     public void setYear(short year) {
         this.year = year;
     }
@@ -39,7 +36,6 @@ public class Movie {
     public VisualisationInfo getVisuInfo() {
         return visuInfo;
     }
-
     public void setVisuInfo(VisualisationInfo visuInfo) {
         this.visuInfo = visuInfo;
     }
