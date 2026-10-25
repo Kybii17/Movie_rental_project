@@ -5,11 +5,13 @@
          xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee http://java.sun.com/xml/ns/j2ee/web-app_2_4.xsd"
          version="2.4">
 
-    <!-- Thrift service -->
+    <!-- Thrift service config -->
     <servlet>
         <servlet-name>MovieThrift</servlet-name>
         <servlet-class>fr.univangers.kml.ThriftMovieServiceServlet</servlet-class>
     </servlet>
+    
+    <!-- Maps HTTP requests on '/movies' to the Thrift servlet -->
     <servlet-mapping>
         <servlet-name>MovieThrift</servlet-name>
         <url-pattern>/movies</url-pattern>
