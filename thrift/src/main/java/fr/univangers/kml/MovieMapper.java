@@ -8,12 +8,21 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+/**
+ * Utility class to handle data conversion between internal Movie model and Thrift DTOs
+ */
 public class MovieMapper {
     private static final String DATE_FORMAT = "yyyy-MM-dd";
+
     /**
-     * Converts a Movie object into a Thrift MovieDto
+     * Private constructor to prevent instantiation of this utility class
+     */
+    private MovieMapper() {}
+
+    /**
+     * Converts a domain Movie object into a Thrift MovieDto
      *
-     * @param movie The Movie object to convert
+     * @param movie The domain Movie object to convert
      * @return A mapped MovieDto, or null if the input is null
      */
     public static MovieDto toDto(Movie movie) {
@@ -27,6 +36,7 @@ public class MovieMapper {
             // Keeping the most recent visualization
             VisualisationInfo latestVisualisation = movie.getVisuInfo(); // or getLast() depending on where we'll add the new information
 
+            // Convert Date to String
             SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
             dto.setVisualisationDate(formatter.format(latestVisualisation.getVisualisationDate()));
             dto.setPoints(latestVisualisation.getPunctuation());
@@ -46,6 +56,7 @@ public class MovieMapper {
 
         Movie movie = new Movie(dto.getTitle(), dto.getYear());
 
+        // Process visualization info only if the date string if provided
         if (dto.getVisualisationDate() != null && !dto.getVisualisationDate().isEmpty()) {
             try {
                 Date date = parseDate(dto.getVisualisationDate());
@@ -65,7 +76,7 @@ public class MovieMapper {
      *
      * @param dateStr The date string to parse
      * @return A Date object, or null if the string is empty or null
-     * @throws ParseException If th string doesn't match the expected format
+     * @throws ParseException If the string doesn't match the expected format (yyyy-MM-dd)
      */
     public static Date parseDate(String dateStr) throws ParseException {
         if (dateStr == null || dateStr.isEmpty()) return null;
