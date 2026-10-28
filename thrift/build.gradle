@@ -36,11 +36,6 @@ compileThrift {
 
 sourceSets.main.java.srcDirs += ["$projectDir/generated/java"]
 
-java {
-    sourceCompatibility = '17'
-    targetCompatibility = '17'
-}
-
 war {
     webAppDirectory = file("src/main/webapp")
 }

@@ -44,3 +44,11 @@ sourceSets.main.java.srcDirs += ["$projectDir/generated/java"]
 farm {
     webapp project
 }
+
+bootJar {
+    enabled = false
+}
+
+jar {
+    enabled = true
+}
