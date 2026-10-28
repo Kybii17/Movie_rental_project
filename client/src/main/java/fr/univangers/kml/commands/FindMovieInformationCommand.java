@@ -16,13 +16,13 @@ public class FindMovieInformationCommand implements ICommand {
             throw new IllegalArgumentException("Arguments error : Correct use is '" + prefix + " <title>'");
         }
 
-        String title = args.getFirst();
+        String title = args.get(0);
 
         try {
             String jsonResult = ClientVirtualMovieServiceFactory.getService().findMovieByTitle(title);
             System.out.println(mapStringOutput(jsonResult));
         } catch (Exception e) {
-            throw new IllegalArgumentException("Movie '" + args.getFirst() + "' not found");
+            throw new IllegalArgumentException("Movie '" + args.get(0) + "' not found");
         }
     }
 

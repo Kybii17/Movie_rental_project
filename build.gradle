@@ -3,21 +3,32 @@ plugins {
     id "org.gretty" version "5.0.2"
 }
 
-group = 'fr.univangers.kml'
-version = '1.0-SNAPSHOT'
+allprojects {
+    group = 'fr.univangers.kml'
+    version = '1.0-SNAPSHOT'
 
-repositories {
-    mavenCentral()
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    plugins.withId('java') {
+        java {
+            sourceCompatibility = JavaVersion.VERSION_17
+            targetCompatibility = JavaVersion.VERSION_17
+        }
+
+        test {
+            useJUnitPlatform()
+        }
+    }
 }
 
 dependencies {
     testImplementation platform('org.junit:junit-bom:6.0.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
-
-test {
-    useJUnitPlatform()
 }
 
 farm {
