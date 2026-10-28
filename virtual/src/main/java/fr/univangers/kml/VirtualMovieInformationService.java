@@ -1,9 +1,10 @@
 package fr.univangers.kml;
 
+import fr.univangers.kml.thrift.generated.MovieDto;
+import fr.univangers.kml.thrift.generated.ServiceMovieNotFoundException;
+
 import fr.univangers.kml.dto.VirtualServiceMovieDto;
 import fr.univangers.kml.exceptions.MovieInfoNotFoundException;
-import fr.univangers.kml.thrift.MovieDto;
-import fr.univangers.kml.thrift.ServiceMovieNotFoundException;
 
 public interface VirtualMovieInformationService {
 
