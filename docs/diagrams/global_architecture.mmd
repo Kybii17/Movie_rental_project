@@ -1,0 +1,26 @@
+flowchart LR
+%% Nodes
+    Client["Client (CLI)"]
+    Virtual["Virtual<br/>(Spring Boot REST Facade)"]
+    Thrift["Thrift<br/>(RPC Server & Contracts)"]
+    TMDB["TMDB<br/>(External API Client)"]
+    Model["Model<br/>(Core Business Logic)"]
+
+%% Network relationships (Runtime)
+    Client -. "HTTP REST" .-> Virtual
+    Virtual -. "HTTP RPC (Thrift)" .-> Thrift
+
+%% Gradle dependencies (Compile time)
+    Virtual == "depends on" ==> Thrift
+    Virtual == "depends on" ==> TMDB
+    Thrift == "depends on" ==> Model
+
+%% Styling
+    classDef default fill:#f8f9fa,stroke:#ced4da,stroke-width:2px,color:#212529;
+    classDef spring fill:#6db33f,stroke:#4f8a2e,stroke-width:2px,color:#ffffff;
+    classDef core fill:#007396,stroke:#005571,stroke-width:2px,color:#ffffff;
+    classDef cli fill:#4d4d4d,stroke:#333333,stroke-width:2px,color:#ffffff;
+
+    class Virtual spring;
+    class Model core;
+    class Client cli;
