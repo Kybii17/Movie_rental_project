@@ -1,4 +1,4 @@
-package fr.univangers.kml;
+package fr.univangers.kml.thrift.server;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;

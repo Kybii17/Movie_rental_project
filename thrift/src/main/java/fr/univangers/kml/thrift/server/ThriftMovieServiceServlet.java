@@ -1,6 +1,7 @@
-package fr.univangers.kml;
+package fr.univangers.kml.thrift.server;
 
 import fr.univangers.kml.thrift.MovieService;
+import fr.univangers.kml.thrift.service.MovieServiceThriftImpl;
 
 import org.apache.thrift.TProcessor;
 import org.apache.thrift.protocol.TBinaryProtocol;
