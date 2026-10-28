@@ -40,7 +40,7 @@ Here is the flow of dependencies across the system.
 * **Dotted lines** represent network communication (HTTP/REST or RPC) at runtime.
 
 <div align="center">
-  <img src="docs/assets/global_architecture.svg" alt="Thrift Module Class Diagram" width="80%">
+  <img src="docs/assets/global_architecture.svg" alt="Thrift Module Class Diagram" width="100%">
 </div>
 
 ## Getting Started
