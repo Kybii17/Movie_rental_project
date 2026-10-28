@@ -1,18 +1,21 @@
 package fr.univangers.kml;
 
+import fr.univangers.kml.thrift.generated.MovieDto;
+import fr.univangers.kml.thrift.generated.MovieService;
+import fr.univangers.kml.thrift.generated.ServiceMovieNotFoundException;
+
 import fr.univangers.kml.dto.AddMovieInputDto;
 import fr.univangers.kml.dto.MovieInfoDto;
 import fr.univangers.kml.dto.VirtualServiceMovieDto;
 import fr.univangers.kml.exceptions.InputValidationException;
 import fr.univangers.kml.exceptions.MovieInfoNotFoundException;
-import fr.univangers.kml.thrift.MovieDto;
-import fr.univangers.kml.thrift.MovieService;
-import fr.univangers.kml.thrift.ServiceMovieNotFoundException;
+
 import org.apache.thrift.TException;
 import org.apache.thrift.protocol.TBinaryProtocol;
 import org.apache.thrift.protocol.TProtocol;
 import org.apache.thrift.transport.THttpClient;
 import org.apache.thrift.transport.TTransport;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;

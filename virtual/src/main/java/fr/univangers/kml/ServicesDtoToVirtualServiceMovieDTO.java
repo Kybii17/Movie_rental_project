@@ -1,10 +1,11 @@
 package fr.univangers.kml;
 
+import fr.univangers.kml.thrift.generated.MovieDto;
+
 import fr.univangers.kml.dto.AddMovieInputDto;
 import fr.univangers.kml.dto.CharacterDto;
 import fr.univangers.kml.dto.MovieInfoDto;
 import fr.univangers.kml.dto.VirtualServiceMovieDto;
-import fr.univangers.kml.thrift.MovieDto;
 
 import java.net.URL;
 import java.util.ArrayList;
