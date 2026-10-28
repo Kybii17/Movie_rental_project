@@ -50,7 +50,7 @@ public class CommandManager {
 
         if (words.isEmpty()) return;
 
-        String prefix = words.getFirst();
+        String prefix = words.get(0);
         List<String> args = words.subList(1, words.size());
 
         ICommand command = commands.get(prefix);
