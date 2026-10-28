@@ -9,7 +9,7 @@ The `thrift` module acts as a network façade and RPC (Remote Procedure Call) se
 ## Architecture & Class Diagram
 
 <div align="center">
-  <img src="assets/thrift_diagram.svg" alt="Thrift Module Class Diagram" width="75%">
+  <img src="assets/thrift_diagram.svg" alt="Thrift Module Class Diagram" width="100%">
 </div>
 
 ## Key Components
