@@ -1,20 +1,22 @@
-package fr.univangers.kml;
+package fr.univangers.kml.thrift.service;
+
+import fr.univangers.kml.MovieModelFactory;
+import fr.univangers.kml.exceptions.MovieAlreadyExists;
+import fr.univangers.kml.exceptions.MovieNotFoundException;
+import fr.univangers.kml.models.Movie;
+import fr.univangers.kml.models.MovieModel;
+
+import fr.univangers.kml.thrift.generated.MovieDto;
+import fr.univangers.kml.thrift.generated.MovieService;
+import fr.univangers.kml.thrift.generated.ServiceMovieNotFoundException;
+import fr.univangers.kml.thrift.mapper.MovieMapper;
 
 import java.text.ParseException;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import fr.univangers.kml.exceptions.MovieAlreadyExists;
 import org.apache.thrift.TException;
-
-import fr.univangers.kml.exceptions.MovieNotFoundException;
-import fr.univangers.kml.models.Movie;
-import fr.univangers.kml.models.MovieModel;
-
-import fr.univangers.kml.thrift.MovieDto;
-import fr.univangers.kml.thrift.MovieService;
-import fr.univangers.kml.thrift.ServiceMovieNotFoundException;
 
 /**
  * Implementation of the generated Thrift MovieService interface.

@@ -8,7 +8,7 @@
     <!-- Thrift service config -->
     <servlet>
         <servlet-name>MovieThrift</servlet-name>
-        <servlet-class>fr.univangers.kml.ThriftMovieServiceServlet</servlet-class>
+        <servlet-class>fr.univangers.kml.thrift.server.ThriftMovieServiceServlet</servlet-class>
     </servlet>
     
     <!-- Maps HTTP requests on '/movies' to the Thrift servlet -->
