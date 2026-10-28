@@ -3,7 +3,7 @@ package fr.univangers.kml.thrift.mapper;
 import fr.univangers.kml.models.Movie;
 import fr.univangers.kml.models.VisualisationInfo;
 
-import fr.univangers.kml.thrift.MovieDto;
+import fr.univangers.kml.thrift.generated.MovieDto;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;

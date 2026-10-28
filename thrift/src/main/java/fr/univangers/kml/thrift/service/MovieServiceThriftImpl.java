@@ -6,9 +6,9 @@ import fr.univangers.kml.exceptions.MovieNotFoundException;
 import fr.univangers.kml.models.Movie;
 import fr.univangers.kml.models.MovieModel;
 
-import fr.univangers.kml.thrift.MovieDto;
-import fr.univangers.kml.thrift.MovieService;
-import fr.univangers.kml.thrift.ServiceMovieNotFoundException;
+import fr.univangers.kml.thrift.generated.MovieDto;
+import fr.univangers.kml.thrift.generated.MovieService;
+import fr.univangers.kml.thrift.generated.ServiceMovieNotFoundException;
 import fr.univangers.kml.thrift.mapper.MovieMapper;
 
 import java.text.ParseException;

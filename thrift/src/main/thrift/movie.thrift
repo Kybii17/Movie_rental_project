@@ -1,4 +1,4 @@
-namespace java fr.univangers.kml.thrift
+namespace java fr.univangers.kml.thrift.generated
 
 typedef i16 short
 
