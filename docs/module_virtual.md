@@ -4,11 +4,11 @@
 ---
 
 ## Overview
-The `virtual` module acts as a RESTful web service and mashup façade built with Spring Boot. It exposes a unified HTTP/JSON endpoint (`GET /movies`) that aggregates user-specific viewing records from the `thrift` RPC service with public movie metadata (genres, poster URL, and cast details) retrieved from the `tmdb` REST client.
+The `virtual` module acts as a RESTful web service and mashup façade built with Spring Boot. It exposes a unified HTTP/JSON endpoint (`GET /movies`) that aggregates user-specific viewing records from the `thrift` RPC service with public movie metadata (genres, poster URL...) retrieved from the `tmdb` REST client.
 
 ## Architecture & Class Diagram
 
-<div align="center">
+<div>
   <img src="assets/virtual_diagram.svg" alt="Virtual Module Class Diagram" width="100%">
 </div>
 
@@ -32,6 +32,7 @@ virtual/
 │           └── VirtualServiceMovieDto.java           # Aggregated response DTO
 └── build.gradle
 ```
+
 ## Dependencies
 - Requires the thrift module to query personal movie records via MovieService.Client over HTTP RPC.
 - Requires the tmdb module (MovieInformationClientFactory) to fetch external movie and cast metadata.
