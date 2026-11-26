@@ -8,9 +8,11 @@ flowchart LR
 
 %% Network relationships (Runtime)
     Client -. "HTTP REST" .-> Virtual
+    Client -. "HTTP RPC (Thrift)" .-> Thrift
     Virtual -. "HTTP RPC (Thrift)" .-> Thrift
 
 %% Gradle dependencies (Compile time)
+    Client == "depends on" ==> Thrift
     Virtual == "depends on" ==> Thrift
     Virtual == "depends on" ==> TMDB
     Thrift == "depends on" ==> Model

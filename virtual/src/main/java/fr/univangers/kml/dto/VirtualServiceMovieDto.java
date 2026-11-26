@@ -12,13 +12,9 @@ public class VirtualServiceMovieDto {
     private String visualisationDate;
     private Double points;
 
-    // MovieInfoDto informations
-    // TODO Intégrer year pour affiner recherche film
-
     private List<String> genres;
     private URL posterPath;
     private List<CharacterDto> characters;
-    // TODO est-ce qu'il faut garder le CharacterDto ?
 
 
     public VirtualServiceMovieDto(String title, short year, String visualisationDate, Double points, List<String> genres, URL posterPath, List<CharacterDto> characters){

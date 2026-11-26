@@ -1,0 +1,59 @@
+classDiagram
+%% Virtual Module Classes
+    namespace Module_Virtual {
+        class VirtualMovieInformationService {
+            <<interface>>
+            +findMovie(title: String) VirtualServiceMovieDto
+        }
+
+        class VirtualMovieInformationServiceImpl {
+            -getThriftClient() MovieService.Client
+            +findMovie(title: String) VirtualServiceMovieDto
+            +handleMovieInfoNotFound() ResponseEntity~String~
+            +handleServiceMovieNotFound() ResponseEntity~String~
+        }
+
+        class ServicesDtoToVirtualServiceMovieDTO {
+            +ToVirtualServiceMovieDto(movie: MovieDto, movieInfo: MovieInfoDto)$ VirtualServiceMovieDto
+        }
+
+        class VirtualServiceMovieDto {
+            -title: String
+            -year: short
+            -visualisationDate: String
+            -points: Double
+            -genres: List~String~
+            -posterPath: URL
+            -characters: List~CharacterDto~
+        }
+    }
+
+%% External Module Dependencies
+    namespace Module_Thrift {
+        class MovieService_Client {
+            +findMovieByTitle(title: String) MovieDto
+        }
+        class ServiceMovieNotFoundException {
+            <<exception>>
+        }
+    }
+
+    namespace Module_TMDB {
+        class MovieInformationClientFactory {
+            +getClient()$ MovieInformationClient
+        }
+        class MovieInformationClient {
+            <<interface>>
+            +findMovieInformation(title: String) MovieInfoDto
+        }
+    }
+
+%% Relationships
+    VirtualMovieInformationServiceImpl ..|> VirtualMovieInformationService : implements
+    VirtualMovieInformationServiceImpl ..> MovieService_Client : calls RPC
+    VirtualMovieInformationServiceImpl ..> MovieInformationClientFactory : uses
+    MovieInformationClientFactory ..> MovieInformationClient : creates
+    VirtualMovieInformationServiceImpl ..> ServicesDtoToVirtualServiceMovieDTO : uses
+    ServicesDtoToVirtualServiceMovieDTO ..> VirtualServiceMovieDto : creates
+    VirtualMovieInformationService ..> VirtualServiceMovieDto : returns
+    VirtualMovieInformationService ..> ServiceMovieNotFoundException : throws

@@ -2,30 +2,48 @@ package fr.univangers.kml.commands;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import fr.univangers.kml.ClientVirtualMovieServiceFactory;
+import fr.univangers.kml.MovieSystemFacade;
 
-import java.lang.instrument.IllegalClassFormatException;
 import java.util.ArrayList;
 import java.util.IllegalFormatException;
 import java.util.List;
 
+/**
+ * CLI command responsible for searching movie details by title and displaying formatted output.
+ */
 public class FindMovieInformationCommand implements ICommand {
+
+    /**
+     * Executes the fmi command to retrieve and display movie details.
+     *
+     * @param prefix The command keyword invoked by the user
+     * @param args The list of parsed command arguments (expects 1 argument: title)
+     * @throws IllegalArgumentException If the argument count is invalid or the movie is not found
+     */
     @Override
     public void execute(String prefix, List<String> args) throws IllegalArgumentException {
-        if(args.size() != 1) {
+        if (args.size() != 1) {
             throw new IllegalArgumentException("Arguments error : Correct use is '" + prefix + " <title>'");
         }
 
         String title = args.get(0);
 
+        // Query the system facade and format the returned JSON payload
         try {
-            String jsonResult = ClientVirtualMovieServiceFactory.getService().findMovieByTitle(title);
+            String jsonResult = MovieSystemFacade.getInstance().findMovieInformation(title);
             System.out.println(mapStringOutput(jsonResult));
         } catch (Exception e) {
             throw new IllegalArgumentException("Movie '" + args.get(0) + "' not found");
         }
     }
 
+    /**
+     * Parses the JSON response string and builds a human-readable console summary.
+     *
+     * @param result The raw JSON string returned by VirtualMovieInformationService
+     * @return A formatted multi-line string ready to be printed to standard output
+     * @throws IllegalFormatException If formatting fails
+     */
     private String mapStringOutput(String result) throws IllegalFormatException {
         try {
             ObjectMapper mapper = new ObjectMapper();
@@ -40,6 +58,7 @@ public class FindMovieInformationCommand implements ICommand {
             sb.append(title.toUpperCase()).append(" (").append(year).append(")\n");
             sb.append("==================================================\n");
 
+            // Format viewing date
             JsonNode visuDateNode = root.get("visualisationDate");
             if (visuDateNode != null && !visuDateNode.isNull() && !visuDateNode.asText().isEmpty()) {
                 sb.append("Viewed on\t: ").append(visuDateNode.asText()).append("\n");
@@ -47,6 +66,7 @@ public class FindMovieInformationCommand implements ICommand {
                 sb.append("Viewed on\t: Not viewed\n");
             }
 
+            // Format user score
             JsonNode pointsNode = root.get("points");
             if (pointsNode != null && !pointsNode.isNull()) {
                 sb.append("Rating\t\t: ").append(pointsNode.asText()).append("/10\n");
@@ -56,6 +76,7 @@ public class FindMovieInformationCommand implements ICommand {
 
             sb.append("--------------------------------------------------\n");
 
+            // Format movie genres list
             JsonNode genresNode = root.path("genres");
             if (genresNode.isArray() && !genresNode.isEmpty()) {
                 List<String> genres = new ArrayList<>();
@@ -67,6 +88,7 @@ public class FindMovieInformationCommand implements ICommand {
                 sb.append("Genres\t\t: (Information TMDB not available)\n");
             }
 
+            // Format top 5 cast members
             JsonNode charactersNode = root.path("characters");
             if (charactersNode.isArray() && !charactersNode.isEmpty()) {
                 sb.append("Casting     :\n");
