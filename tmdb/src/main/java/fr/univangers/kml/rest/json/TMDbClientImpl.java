@@ -19,6 +19,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Implementation of MovieInformationClient using TMDb REST API.
+ * Fetches movie metadata, genres, and cast biographical details in JSON format.
+ */
 public class TMDbClientImpl implements MovieInformationClient {
     private final String apiKey;
     private static final String BASE_URL = "https://api.themoviedb.org/3/";
@@ -26,6 +30,12 @@ public class TMDbClientImpl implements MovieInformationClient {
     private final HttpClient httpClient;
     private final ObjectMapper mapper;
 
+    /**
+     * Initializes the TMDb client, HTTP client, and JSON mapper, and loads the API key
+     * from the .env file.
+     *
+     * @throws IllegalStateException if the {@code TMDB_API_KEY} environment variable is missing or empty
+     */
     public TMDbClientImpl() {
         httpClient = HttpClient.newHttpClient();
         mapper = ObjectMapperFactory.instance();
@@ -38,6 +48,14 @@ public class TMDbClientImpl implements MovieInformationClient {
         }
     }
 
+    /**
+     * Searches TMDb for a movie by its title and aggregates its general details,
+     * genres, and full cast information with biographical data.
+     *
+     * @param title the title of the movie to search for
+     * @return a populated MovieInfoDto corresponding to the first matching result
+     * @throws MovieInfoNotFoundException if the title is null, empty, not found, or if a URL is malformed
+     */
     @Override
     public MovieInfoDto findMovieInformation(String title) throws MovieInfoNotFoundException {
         if(title == null) throw new MovieInfoNotFoundException();
@@ -139,6 +157,14 @@ public class TMDbClientImpl implements MovieInformationClient {
         return movieInfoDto;
     }
 
+    /**
+     * Executes an authenticated HTTP GET request to the TMDb API and parses the JSON response.
+     *
+     * @param uri  the full URI to query
+     * @param logs if true, prints the raw JSON response body to standard output
+     * @return the root JsonNode of the response
+     * @throws RuntimeException if an I/O error occurs or the HTTP request is interrupted
+     */
     private JsonNode get(String uri, boolean logs) {
          JsonNode jsonNode;
 
