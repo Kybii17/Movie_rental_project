@@ -1,0 +1,52 @@
+classDiagram
+%% Model Module Classes
+    namespace Module_Model {
+        class MovieModel {
+            <<interface>>
+            +addMovie(title: String, year: short, visualisationDate: Date, punctuation: short) void
+            +findMovieByTitle(title: String) Movie
+            +findMovieByYear(year: short) List~Movie~
+        }
+
+        class MovieModelImpl {
+            -movies: List~Movie~
+            +addMovie(title: String, year: short, visualisationDate: Date, punctuation: short) void
+            +findMovieByTitle(title: String) Movie
+            +findMovieByYear(year: short) List~Movie~
+        }
+
+        class MovieModelFactory {
+            -movieModel: MovieModel$
+            -MovieModelFactory()
+            +getModel()$ MovieModel
+            -fillList(path: String)$ void
+        }
+
+        class Movie {
+            -title: String
+            -year: short
+            -visuInfo: VisualisationInfo
+        }
+
+        class VisualisationInfo {
+            -visualisationDate: Date
+            -punctuation: short
+        }
+
+        class MovieAlreadyExists {
+            <<exception>>
+        }
+
+        class MovieNotFoundException {
+            <<exception>>
+        }
+    }
+
+%% Relationships
+    MovieModelImpl ..|> MovieModel : implements
+    MovieModelFactory --> MovieModel : creates & holds
+    MovieModelFactory ..> MovieModelImpl : instantiates
+    MovieModelImpl "1" *-- "0..*" Movie : manages
+    Movie "1" *-- "0..1" VisualisationInfo : contains
+    MovieModel ..> MovieAlreadyExists : throws
+    MovieModel ..> MovieNotFoundException : throws
