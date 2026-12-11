@@ -1,0 +1,63 @@
+classDiagram
+%% Core TMDB Module Classes
+    namespace Module_TMDB {
+        class MovieInformationClient {
+            <<interface>>
+            +findMovieInformation(title: String) MovieInfoDto
+        }
+
+        class MovieInformationClientFactory {
+            -client: MovieInformationClient$
+            +getClient()$ MovieInformationClient
+        }
+
+        class TMDbClientImpl {
+            -apiKey: String
+            -BASE_URL: String$
+            -httpClient: HttpClient
+            -mapper: ObjectMapper
+            +TMDbClientImpl()
+            +findMovieInformation(title: String) MovieInfoDto
+            -get(uri: String, logs: boolean) JsonNode
+        }
+
+        class MovieInfoDto {
+            -title: String
+            -genres: List~String~
+            -posterPath: URL
+            -year: short
+            -characters: List~CharacterDto~
+        }
+
+        class CharacterDto {
+            -characterName: String
+            -imgurl: URL
+            -actorName: String
+            -birthday: String
+            -deathday: String
+            -placeOfBirth: String
+        }
+
+        class MovieInfoNotFoundException {
+            <<exception>>
+            +MovieInfoNotFoundException()
+            +MovieInfoNotFoundException(title: String)
+        }
+
+        class ObjectMapperFactory {
+            -mapper: ObjectMapper$
+            -ObjectMapperFactory()
+            +instance()$ ObjectMapper
+        }
+    }
+
+%% Relationships
+    TMDbClientImpl ..|> MovieInformationClient : implements
+    MovieInformationClientFactory ..> TMDbClientImpl : creates
+    MovieInformationClientFactory --> MovieInformationClient : holds
+    MovieInformationClient ..> MovieInfoDto : returns
+    MovieInformationClient ..> MovieInfoNotFoundException : throws
+    MovieInfoDto "1" --> "*" CharacterDto : characters
+    TMDbClientImpl ..> ObjectMapperFactory : uses
+    TMDbClientImpl ..> MovieInfoDto : creates
+    TMDbClientImpl ..> CharacterDto : creates
