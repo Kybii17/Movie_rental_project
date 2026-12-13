@@ -1,0 +1,101 @@
+classDiagram
+%% Core Client Module Classes
+    namespace Module_Client {
+        class Main {
+            +main(args: String[])$ void
+        }
+
+        class CommandManager {
+            -commands: Map~String, ICommand~
+            +CommandManager()
+            +help() void
+            +execute(input: String) void
+        }
+
+        class ICommand {
+            <<interface>>
+            +execute(prefix: String, args: List~String~) void
+        }
+
+        class FindMovieInformationCommand {
+            +execute(prefix: String, args: List~String~) void
+            -mapStringOutput(result: String) String
+        }
+
+        class AddMovieCommand {
+            +execute(prefix: String, args: List~String~) void
+        }
+
+        class InvalidCommandException {
+            <<exception>>
+            +InvalidCommandException()
+            +InvalidCommandException(prefix: String)
+        }
+
+        class MovieSystemFacade {
+            -instance: MovieSystemFacade$
+            -virtualServiceClient: ClientVirtualMovieService
+            -thriftServiceClient: ClientThriftMovieService
+            -MovieSystemFacade()
+            +getInstance()$ MovieSystemFacade
+            +findMovieInformation(title: String) String
+            +addMovie(movie: ClientMovieDto) void
+            -validateMovieInput(input: ClientMovieDto) void
+        }
+
+        class ClientVirtualMovieService {
+            <<interface>>
+            +findMovieByTitle(title: String) String
+        }
+
+        class ClientVirtualMovieServiceFactory {
+            -SERVICE_CLASSNAME: String$
+            -serviceClass: Class~ClientVirtualMovieService~$
+            +getService()$ ClientVirtualMovieService
+        }
+
+        class RestClientVirtualMovieService {
+            -ENDPOINT_ADDRESS_PARAMETER: String$
+            -httpClient: HttpClient
+            +findMovieByTitle(title: String) String
+            -validateStatusCode(successCode: int, response: HttpResponse~String~) void
+        }
+
+        class ClientThriftMovieService {
+            <<interface>>
+            +addMovie(movie: ClientMovieDto) void
+        }
+
+        class ThriftClientMovieServiceImpl {
+            -THRIFT_ENDPOINT_URL: String$
+            +addMovie(movie: ClientMovieDto) void
+            -mapToThriftDto(clientDto: ClientMovieDto) MovieDto
+        }
+
+        class ClientMovieDto {
+            -title: String
+            -year: short
+            -visualisationDate: String
+            -points: Double
+        }
+    }
+
+%% Relationships
+    Main ..> CommandManager : uses
+    Main ..> InvalidCommandException : catches
+    CommandManager "1" --> "*" ICommand : manages
+    CommandManager ..> InvalidCommandException : throws
+    FindMovieInformationCommand ..|> ICommand : implements
+    AddMovieCommand ..|> ICommand : implements
+    FindMovieInformationCommand ..> MovieSystemFacade : uses
+    AddMovieCommand ..> MovieSystemFacade : uses
+    AddMovieCommand ..> ClientMovieDto : creates
+    MovieSystemFacade --> ClientVirtualMovieService : uses
+    MovieSystemFacade --> ClientThriftMovieService : uses
+    MovieSystemFacade ..> ClientVirtualMovieServiceFactory : calls
+    MovieSystemFacade ..> ThriftClientMovieServiceImpl : instantiates
+    MovieSystemFacade ..> ClientMovieDto : validates
+    ClientVirtualMovieServiceFactory ..> RestClientVirtualMovieService : creates
+    RestClientVirtualMovieService ..|> ClientVirtualMovieService : implements
+    ThriftClientMovieServiceImpl ..|> ClientThriftMovieService : implements
+    ClientThriftMovieService ..> ClientMovieDto : uses

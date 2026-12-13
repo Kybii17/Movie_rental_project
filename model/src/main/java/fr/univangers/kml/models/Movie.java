@@ -1,41 +1,42 @@
 package fr.univangers.kml.models;
 
-import java.util.ArrayList;
-import java.util.List;
-
+/**
+ * Represents a movie entity containing its core details and visualization information
+ */
 public class Movie {
     private String title;
-    private int year;
-    private List<VisualisationInfo> visuList;
+    private short year;
+    private VisualisationInfo visuInfo;
 
-    public Movie(String title, int year){
+    public Movie(String title, short year){
         this.title = title;
         this.year = year;
-        this.visuList = new ArrayList<>();
     }
 
+    public Movie(String title, short year, VisualisationInfo visualisationInfo){
+        this.title = title;
+        this.year = year;
+        this.visuInfo = visualisationInfo;
+    }
 
     public String getTitle() {
         return title;
     }
-
     public void setTitle(String title) {
         this.title = title;
     }
 
-    public int getYear() {
+    public short getYear() {
         return year;
     }
-
-    public void setYear(int year) {
+    public void setYear(short year) {
         this.year = year;
     }
 
-    public List<VisualisationInfo> getVisuList() {
-        return visuList;
+    public VisualisationInfo getVisuInfo() {
+        return visuInfo;
     }
-
-    public void setVisuList(List<VisualisationInfo> visuList) {
-        this.visuList = visuList;
+    public void setVisuInfo(VisualisationInfo visuInfo) {
+        this.visuInfo = visuInfo;
     }
 }

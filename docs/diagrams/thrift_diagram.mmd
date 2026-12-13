@@ -1,0 +1,84 @@
+classDiagram
+%% Thrift Generated Classes
+    namespace Thrift_Generated {
+        class MovieService_Iface {
+            <<interface>>
+            +addMovie(movie: MovieDto)
+            +findMovieByTitle(title: String) MovieDto
+            +findMovieByYear(year: short) List~MovieDto~
+        }
+
+        class ServiceMovieNotFoundException {
+            <<exception>>
+            -message: String
+
+            +ServiceMovieNotFoundException(message: String)
+        }
+
+        class MovieDto {
+            -title: String
+            -year: short
+            -visualisationDate: String
+            -points: short
+
+            +setTitle(title: String)
+            +setYear(year: short)
+            +setVisualisationDate(visualisationDate: String)
+            +setPoints(points: short)
+        }
+    }
+
+%% Model Module Dependencies
+    namespace Module_Model {
+        class MovieModel {
+            <<interface>>
+            +addMovie(title: String, year: short, visualisationDate: Date, punctuation: short)
+            +findMovieByTitle(title: String) Movie
+            +findMovieByYear(year: short) List~Movie~
+        }
+    }
+
+%% Core Thrift Module Classes
+    namespace Module_Thrift {
+        class ThriftHttpServletTemplate {
+            -processor: TProcessor
+            -inProtocolFactory: TProtocolFactory
+            -outProtocolFactory: TProtocolFactory
+
+            +ThriftHttpServletTemplate(processor: TProcessor, protocolFactory: TProtocolFactory)
+            #doPost(request: HttpServletRequest, response: HttpServletResponse)
+            #doGet(request: HttpServletRequest, response: HttpServletResponse)
+        }
+
+        class ThriftMovieServiceServlet {
+            +ThriftMovieServiceServlet()
+            -createProcessor() TProcessor$
+            -createProtocolFactory() TProtocolFactory$
+        }
+
+        class MovieServiceThriftImpl {
+            -movieModel: MovieModel
+
+            +MovieServiceThriftImpl()
+            +addMovie(movieDto: MovieDto)
+            +findMovieByTitle(title: String) MovieDto
+            +findMovieByYear(year: short) List~MovieDto~
+        }
+
+        class MovieMapper {
+            -DATE_FORMAT: String$
+
+            -MovieMapper()
+            +toDto(movie: Movie) MovieDto$
+            +parseDate(dateString: String) Date$
+        }
+    }
+
+%% Relationships
+    ThriftMovieServiceServlet --|> ThriftHttpServletTemplate : extends
+    MovieServiceThriftImpl ..|> MovieService_Iface : implements
+    ThriftMovieServiceServlet ..> MovieServiceThriftImpl : instantiates
+    MovieServiceThriftImpl --> MovieModel : delegates to
+    MovieServiceThriftImpl ..> MovieMapper : uses
+    MovieServiceThriftImpl ..> ServiceMovieNotFoundException : throws
+    MovieService_Iface ..> ServiceMovieNotFoundException : throws
